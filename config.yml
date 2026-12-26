@@ -1,0 +1,43 @@
+# The monitor only ever contacts the hosts listed in this file.
+# There is no API or form for adding targets, and redirects are not followed.
+
+settings:
+  interval_seconds: 5      # short so the demo is quick; 30-60 is sensible for real use
+  timeout_seconds: 4
+  failure_threshold: 3     # failures in a row before an incident opens
+  recovery_threshold: 2    # good checks in a row before it closes
+  retention_days: 30       # how long individual check results are kept
+
+monitors:
+  - name: Demo shop
+    type: http
+    url: http://demo:8080/health
+    expected_status: 200
+    max_response_ms: 1000
+
+  - name: Demo shop certificate
+    type: tls
+    host: demo
+    port: 8443
+    min_days: 14
+    ca_file: /certs/demo.crt   # the demo signs its own certificate; leave this out for real sites
+
+  - name: Server disk
+    type: disk
+    path: /
+    max_percent: 90
+
+  - name: Server memory
+    type: memory
+    max_percent: 90
+
+  - name: Server CPU
+    type: cpu
+    max_percent: 95
+
+# A real website would look like this:
+#  - name: My site
+#    type: http
+#    url: https://www.example.com/
+#    interval_seconds: 60
+#    failure_threshold: 2
