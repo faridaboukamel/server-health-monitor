@@ -1,0 +1,30 @@
+services:
+  monitor:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # this computer only: the dashboard has no login
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+      - monitor-data:/data
+      - demo-certs:/certs:ro
+    depends_on:
+      demo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  demo:
+    build: ./demo
+    init: true   # so `docker compose stop demo` is instant
+    environment:
+      CERT_DAYS: ${CERT_DAYS:-90}
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - demo-certs:/certs
+
+volumes:
+  monitor-data:
+  demo-certs:
