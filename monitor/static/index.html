@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server health monitor</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="app-name">Server health monitor</p>
+    <h1 id="headline" aria-live="polite">Loading…</h1>
+    <p id="updated" class="quiet"></p>
+    <p id="sample" class="banner" hidden>
+      This database contains made-up sample history. Do not read it as real measurements.
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="monitors-title">
+      <h2 id="monitors-title">Monitors</h2>
+      <ul id="monitors" class="monitors"></ul>
+    </section>
+
+    <section aria-labelledby="chart-title">
+      <div class="section-head">
+        <h2 id="chart-title">History</h2>
+        <div id="ranges" class="ranges" role="group" aria-label="Time range">
+          <button type="button" data-minutes="15">15 min</button>
+          <button type="button" data-minutes="60">1 hour</button>
+          <button type="button" data-minutes="1440">24 hours</button>
+        </div>
+      </div>
+      <p id="chart-caption" class="quiet"></p>
+      <div id="chart" class="chart"></div>
+      <details>
+        <summary>Show as a table</summary>
+        <div class="table-scroll"><table id="chart-table"></table></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="incidents-title">
+      <h2 id="incidents-title">Incident log</h2>
+      <div id="incidents"></div>
+    </section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
